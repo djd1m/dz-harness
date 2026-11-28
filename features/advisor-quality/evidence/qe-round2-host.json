@@ -1,0 +1,140 @@
+{
+  "schema": "fa-review-convergence-1",
+  "phase": "qe",
+  "reviewers": [
+    {
+      "id": "qe-primary",
+      "family": "codex"
+    }
+  ],
+  "snapshot": {
+    "nonce": "dff3020f-8bfa-4c74-b8c2-1d8d522498fd",
+    "revision": "a27f30178310fc0cc323f673c1cfa8c4912ea9b7c066c7af5de5e6c715d1fc3a",
+    "manifest": [
+      {
+        "path": ".github/workflows/advisor-catalog.yml",
+        "digest": "a9c80f5ee4c931d2b7efd774e51c8eecd41f126cfaf296b83bb9c500f4bd999a"
+      },
+      {
+        "path": "features/advisor-quality/00_complexity_assessment.md",
+        "digest": "67dc9725e45f09cbfd4c3c233680a18e3aab35324f157fbd8451dee20be424bb"
+      },
+      {
+        "path": "features/advisor-quality/01_requirements.md",
+        "digest": "21fcdb58e7e428328bd1bc3a458d22ca29b7de1f14a03d4a7e636aaa12bf3980"
+      },
+      {
+        "path": "features/advisor-quality/03_adr/001-operation-evidence.md",
+        "digest": "f4f28dcb4422fc0ab81a0bd3b60225df9e9cee90c0fcdf00e10f8f876e0f9a79"
+      },
+      {
+        "path": "features/advisor-quality/05_architecture.md",
+        "digest": "afcfcc38c146c3bc53c570c0ec976991ac714392f111572532af961b5ce1e917"
+      },
+      {
+        "path": "features/advisor-quality/06_implementation_plan.md",
+        "digest": "b7e61cf880f2c99eedc499d24322e0fb7a1fc9513ef17f046e79182dd78dccda"
+      },
+      {
+        "path": "integrations/skill-advisor-catalog/answer-details.mjs",
+        "digest": "12a265576c4c6e4646d4510ad9a0d736529a32bdeb2fd1a567124ac4a351efa4"
+      },
+      {
+        "path": "integrations/skill-advisor-catalog/cli.mjs",
+        "digest": "bdae6ccf37c5eda331d7f69ad0bbb5062ac47f6e645a7a1a6d06ccd91e1bcf9b"
+      },
+      {
+        "path": "integrations/skill-advisor-catalog/compact-dialogue.mjs",
+        "digest": "2ab91329e2947280aa8c4d1ea06cf89044d756dd44579e3edeb796fdfe2f7580"
+      },
+      {
+        "path": "integrations/skill-advisor-catalog/compact-dialogue.test.mjs",
+        "digest": "6eaafd5cc9c082ea8648745ead649326565fbffc1d4462266006385036e3d036"
+      },
+      {
+        "path": "integrations/skill-advisor-catalog/compact-recovery.mjs",
+        "digest": "3ed82300b737e22003f280db73a8f2d3e23f89155d1202f7420b5d1b2b9ad1fd"
+      },
+      {
+        "path": "integrations/skill-advisor-catalog/implementation-query.mjs",
+        "digest": "8b6a85ef289f5f1759cd1451f5bc13613d1782c98a0c8fbc096a80f23a97b9b6"
+      },
+      {
+        "path": "integrations/skill-advisor-catalog/implementation-query.test.mjs",
+        "digest": "fa9e33a2223896e45fa27a280404d01e298760dd09624622aba4533eee8e7097"
+      },
+      {
+        "path": "integrations/skill-advisor-catalog/operation-evidence.json",
+        "digest": "6814b3b0909b0b02fea60bbb09500e11b7251997d408424c20ba524de6d46da2"
+      },
+      {
+        "path": "integrations/skill-advisor-catalog/source-context.mjs",
+        "digest": "aa2dfcdc2e820f8b232234f92fc169651ae4694cd841f4d1c3b7e084da96efbc"
+      },
+      {
+        "path": "integrations/skill-advisor-catalog/source-context.test.mjs",
+        "digest": "362ab643888948669b6abe77f2d9d1fa1eb39b90e4bc47265d64f8caf6530f79"
+      }
+    ]
+  },
+  "conditions": [
+    {
+      "id": "qe-primary-implementation-operation-scope",
+      "owner": "qe-primary",
+      "severity": "HIGH",
+      "classification": "structural",
+      "requirement": "Apply implementation evidence only when server code is itself the active operation. Preserve active earlier work after an additive clarification and distinguish API as an input or integration boundary. Independently verify positive and negative controls.",
+      "scope": [
+        "integrations/skill-advisor-catalog/implementation-query.mjs",
+        "integrations/skill-advisor-catalog/compact-dialogue.mjs"
+      ],
+      "evidence": "implementationScope returns API for building a dashboard using a payment provider's API and indiscriminately suppresses an active backend after an additive follow-up that says configure alerting. Parent reproduced both directly; findings traced through input proof injection."
+    },
+    {
+      "id": "qe-primary-independent-coverage-preservation",
+      "owner": "qe-primary",
+      "severity": "HIGH",
+      "classification": "structural",
+      "requirement": "Confine repair to its owned implementation operation. Preserve independently supported sibling rows, distinct valid evidence in a compound row, and exact external gaps unless a conservative mixed remainder is necessary. Verify known D02/D08 and at least one independently supported conjunction.",
+      "scope": [
+        "integrations/skill-advisor-catalog/compact-recovery.mjs",
+        "integrations/skill-advisor-catalog/compact-dialogue.test.mjs"
+      ],
+      "evidence": "At compact-recovery.mjs:45–58 the row loses other valid aliases and a comma or conjunction in unrelated rows unconditionally causes null after clearing the sole x. Archived minimal.live.json D02/D08 replay results report a broader missing part; concrete valid sibling and same-row port evidence cases are in the review."
+    },
+    {
+      "id": "qe-primary-detail-identity-and-conflict-safety",
+      "owner": "qe-primary",
+      "severity": "HIGH",
+      "classification": "structural",
+      "requirement": "Preserve a distinct literal operation span per repaired detail, and apply the final detail and gap validators when deciding whether a repair is safe. Verify free rows with repeated target nouns and a model gap overlapping a row boundary without containment.",
+      "scope": [
+        "integrations/skill-advisor-catalog/compact-recovery.mjs",
+        "integrations/skill-advisor-catalog/compact-dialogue.test.mjs"
+      ],
+      "evidence": "Two free rows with a repeated backend noun and the same recovered passage produce duplicate detail keys after shortening. A contiguous gap spanning two rows can evade the repair conflict test and then fail validateDetailGaps on the shortened detail. Trace and concrete inputs in the independent report."
+    },
+    {
+      "id": "qe-primary-fresh-visible-advisor-evaluation",
+      "owner": "qe-primary",
+      "severity": "HIGH",
+      "classification": "structural",
+      "requirement": "Evaluate new visible responses to D02/D03 and all six independent cases from the exact repaired frozen pair with the configured candidate model and original source-grounded rubrics. Preserve individual results and independent adjudication of AC-1 including 6/6 holdout, explicit remaining work and the next action. Record provider usage and preserve known D07/D10 results.",
+      "scope": [
+        "features/advisor-quality/06_implementation_plan.md"
+      ],
+      "evidence": "The provider budget metadata GET returned HTTP 401 before inference. The local trial artifact for a43374d3 has zero result rows, zero paid calls, and zero cost. The 23 historical comparisons, D02/D03 archived choices, and browser replay are evidence of deterministic transformations only. See the independent report and trial.live.json SHA-256 40cb7b87e52bc5b806496403dfb0800495463a0ac5590c08e956a35148e3726b."
+    }
+  ],
+  "reviewSeen": true,
+  "rework": true,
+  "changedPaths": [
+    "features/advisor-quality/06_implementation_plan.md",
+    "integrations/skill-advisor-catalog/answer-details.mjs",
+    "integrations/skill-advisor-catalog/compact-dialogue.mjs",
+    "integrations/skill-advisor-catalog/compact-dialogue.test.mjs",
+    "integrations/skill-advisor-catalog/compact-recovery.mjs",
+    "integrations/skill-advisor-catalog/implementation-query.mjs",
+    "integrations/skill-advisor-catalog/implementation-query.test.mjs"
+  ]
+}

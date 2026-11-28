@@ -1,5 +1,7 @@
 /** Bounded literal primary-source evidence. Build once from an approved catalog, never fetch at request time. */
 import{dirname}from'node:path';
+import{readFileSync}from'node:fs';
+const implementationWitnesses=JSON.parse(readFileSync(new URL('./operation-evidence.json',import.meta.url),'utf8'));
 import{fileURLToPath}from'node:url';
 import{readCatalogSource,digest}from'./catalog.mjs';
 import{splitPassages,evidenceTerms}from'./answer-details.mjs';
@@ -8,6 +10,7 @@ const defaultRoot=fileURLToPath(new URL('../../',import.meta.url));
 const terms=text=>new Set(stems(text).filter(term=>term.length>3));
 export function buildSourceContext(catalog,{root=defaultRoot}={}){
  const documents=new Map(),byRecord=new Map(),indexEntries=[];
+ const implementationEvidence=new Map();
  for(const record of catalog.records){
   const prefix=dirname(record.package.manifest).replaceAll('\\','/')+'/';
   const own=record.sources.filter(source=>source.path.startsWith(prefix));
@@ -28,6 +31,13 @@ export function buildSourceContext(catalog,{root=defaultRoot}={}){
    documents.set(key,{source,chunks,passages,frequency});
   }
   const document=documents.get(key);byRecord.set(record.id,document);
+  const witness=implementationWitnesses.find(item=>item.scenario===record.id);
+  if(witness){
+   if(witness.source!==source.path || witness.sha256!==source.sha256 || !document.passages.some(p=>p.text===witness.quote)) {
+    throw Error('Stale implementation evidence for '+record.id);
+   }
+   implementationEvidence.set(record.id,Object.freeze({capability:witness.capability,quote:witness.quote}));
+  }
   for(const chunk of document.chunks)indexEntries.push(Object.freeze({id:'source-'+digest(record.id+'\0'+source.sha256+'\0'+chunk.start),ownerId:record.id,
    text:record.package.name+' '+record.title+'\n'+chunk.quote,
    evidence:Object.freeze({path:source.path,sha256:source.sha256,start:chunk.start,quote:chunk.quote})}));
@@ -65,6 +75,7 @@ export function buildSourceContext(catalog,{root=defaultRoot}={}){
   for(let rank=0;rank<3;rank++)for(const list of rankings)if(list[rank])selected.add(list[rank].index);
   return [...selected].map(index=>passages[index].text);
  }});
+ Object.defineProperty(context,'implementationEvidence',{value:id=>implementationEvidence.get(id)});
  Object.defineProperty(context,'indexEntries',{value:Object.freeze(indexEntries)});
  return Object.freeze(context);
 }

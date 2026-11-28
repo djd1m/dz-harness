@@ -51,6 +51,8 @@ export function answerPassages(retrieval, sourceContext) {
  });
 }
 
+export const detailIdentity=(actionId,passageId,requirement)=>JSON.stringify([actionId,passageId,requirement]);
+
 export function validateAnswerDetails(retrieval, choice, passages) {
  if (choice.details === undefined && !choice.scenarioIds.length) return [];
  if (!Array.isArray(choice.details) || choice.details.length > maxDetails) {
@@ -72,7 +74,7 @@ export function validateAnswerDetails(retrieval, choice, passages) {
   const task = detail.requirement;
   const passage = passages[index].find(item=>item.id===detail.passageId);
   if (!passage) throw new ChoiceError('detail-passage','Unknown answer passage');
-  const key=JSON.stringify([detail.actionId,passage.id,task]);
+  const key=detailIdentity(detail.actionId,passage.id,task);
   if (typeof task!=='string' || task!==task.trim() || task.length<3 || task.length>160 ||
       !(action?.text ?? retrieval.query).includes(task) || seen.has(key)) {
    throw new ChoiceError('detail-requirement','Invalid or repeated detail requirement');
@@ -89,13 +91,15 @@ export function validateAnswerDetails(retrieval, choice, passages) {
 
 
 /** Only a unique occurrence in the original task identifies an unambiguous conflict. */
+export function detailConflicts(query,requirement,gap) {
+ const overlap=requirement.includes(gap)?gap:gap.includes(requirement)?requirement:null;
+ return Boolean(overlap && query.indexOf(overlap)===query.lastIndexOf(overlap));
+}
+
 export function validateDetailGaps(query,details,gaps) {
  for (const {requirement} of details) {
-  for (const gap of gaps) {
-   const overlap = requirement.includes(gap) ? gap : gap.includes(requirement) ? requirement : null;
-   if (overlap && query.indexOf(overlap)===query.lastIndexOf(overlap)) {
-    throw new ChoiceError('detail-requirement','Requirement also listed as missing');
-   }
+  if(gaps.some(gap=>detailConflicts(query,requirement,gap))) {
+   throw new ChoiceError('detail-requirement','Requirement also listed as missing');
   }
  }
 }
