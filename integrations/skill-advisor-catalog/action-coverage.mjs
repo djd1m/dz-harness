@@ -24,7 +24,7 @@ const answerFormat = /^(?:(?:identify|name|list|indicate|state)\s+(?:(?:the|a|sp
 const politeLead = /^(?:(?:please\s+)?(?:i\s+(?:need|want)\s+(?:you\s+)?to|help\s+me(?:\s+to)?|можешь|надо|нужно|помоги|помогите|хочу)\s+)/iu;
 const explicitList = /(?:\b(?:i|we)\s+(?:need|want)\s+(two|three|four|[2-4])\s+(?:(?:distinct|separate|independent)\s+)?(?:methods|actions|deliverables|tasks)\s*:|(?:нужны|требуются)\s+(два|две|три|четыре|[2-4])\s+(?:(?:отдельных|самостоятельных)\s+)?(?:действия|задачи|метода|результата)\s*:)/iu;
 const explicitCount = new Map([['two',2],['два',2],['две',2],['three',3],['три',3],['four',4],['четыре',4]]);
-export const directlyPhysical = /^(?:physically\s+(?:carry|deliver|distribute|move|lift|fold|tune)\b|(?:физически|вручную)\s+(?:перенес\p{L}*|достав\p{L}*|перемест\p{L}*|прикрут\p{L}*|слож\p{L}*))/iu;
+export const directlyPhysical = /^(?:physically\s+.+\s+by hand[.!?]*$|physically\s+(?:carry|deliver|distribute|move|lift|fold|tune)\b|(?:физически|вручную)\s+(?:перенес\p{L}*|достав\p{L}*|перемест\p{L}*|прикрут\p{L}*|слож\p{L}*))/iu;
 const negatedAction = /^(?:do not\b|don['’]t\b|never\b|skip\b|omit\b|не(?!\p{L}))/iu;
 const numberedMarker = /(?:^|(?<=[\s:;]))\(([1-9]\d*)\)\s+/gu;
 const skillNames = text => new Set(text.toLowerCase().match(/[a-z0-9]+(?:[-_][a-z0-9]+)+/g) ?? []);

@@ -1,0 +1,109 @@
+{
+  "schema": "fa-review-convergence-1",
+  "phase": "qe",
+  "nonce": "5b07fcda-86df-4fb6-9201-edaac7c924bd",
+  "revision": "f53ef80f8ab0546e44102a54496d1c6f1c2357daacc602698ce539fef7239e1a",
+  "author": {
+    "addressed": [
+      "qe-primary-implementation-operation-scope",
+      "qe-primary-independent-coverage-preservation"
+    ],
+    "changedScope": [
+      "features/advisor-quality/03_adr/001-operation-evidence.md",
+      "features/advisor-quality/06_implementation_plan.md",
+      "integrations/skill-advisor-catalog/action-coverage.mjs",
+      "integrations/skill-advisor-catalog/compact-dialogue.mjs",
+      "integrations/skill-advisor-catalog/compact-dialogue.test.mjs",
+      "integrations/skill-advisor-catalog/compact-recovery.mjs",
+      "integrations/skill-advisor-catalog/implementation-query.mjs",
+      "integrations/skill-advisor-catalog/answer-details.mjs",
+      "integrations/skill-advisor-catalog/compact-schema.mjs",
+      "integrations/skill-advisor-catalog/dialogue.mjs"
+    ],
+    "classification": "structural",
+    "delta": "Require a completely affirmative governing predicate and direct object. Separate the core and qualifications; ambiguous full gaps stay intact. Issue coordinated independent actions separate requirement IDs within budget. Historical unsplit packets retain original aliases; mixed secondary IDs cannot authorize unrelated claims. Keep independently selected slot evidence. Coalesce repeated generic proof with separate literal unresolved qualifiers.",
+    "evidence": "141/141 harness, 4/4 packaging, 23/23 identical archived packets and answers, six actual browser form submissions. The six round3-code-controls show the public review examples including no claim on the full uptime gap and distinct source for port with only physical delivery missing. See round3 freeze and 07_implementation.md.",
+    "newRisks": {
+      "assessment": "The new packet can change the cheap model choice. Unrecognized syntactic controls, qualifications and legacy unsplit rows can lead to conservative missing text. D05 now leaves the database qualification unresolved. A null about retracted work can remain a model-selected gap.",
+      "evidence": "Both D02/D03 archives retain notifications; D08 broader scope remains. D07/D10 remain open. No fresh inference was attempted after the existing 401; D02/D03 and six unseen tasks remain outstanding.",
+      "conditions": []
+    }
+  },
+  "reviews": [
+    {
+      "reviewer": "qe-primary",
+      "family": "codex",
+      "independent": true,
+      "verdict": "no-go",
+      "conditions": [
+        {
+          "id": "qe-primary-implementation-operation-scope",
+          "owner": "qe-primary",
+          "severity": "HIGH",
+          "classification": "structural",
+          "requirement": "Apply implementation evidence only when server code is itself the active operation. Preserve active earlier work after an additive clarification and distinguish API as an input or integration boundary. Independently verify positive and negative controls.",
+          "scope": [
+            "integrations/skill-advisor-catalog/implementation-query.mjs",
+            "integrations/skill-advisor-catalog/compact-dialogue.mjs"
+          ],
+          "evidence": "implementationScope returns API for building a dashboard using a payment provider's API and indiscriminately suppresses an active backend after an additive follow-up that says configure alerting. Parent reproduced both directly; findings traced through input proof injection."
+        },
+        {
+          "id": "qe-primary-independent-coverage-preservation",
+          "owner": "qe-primary",
+          "severity": "HIGH",
+          "classification": "structural",
+          "requirement": "Confine repair to its owned implementation operation. Preserve independently supported sibling rows, distinct valid evidence in a compound row, and exact external gaps unless a conservative mixed remainder is necessary. Verify known D02/D08 and at least one independently supported conjunction.",
+          "scope": [
+            "integrations/skill-advisor-catalog/compact-recovery.mjs",
+            "integrations/skill-advisor-catalog/compact-dialogue.test.mjs"
+          ],
+          "evidence": "At compact-recovery.mjs:45–58 the row loses other valid aliases and a comma or conjunction in unrelated rows unconditionally causes null after clearing the sole x. Archived minimal.live.json D02/D08 replay results report a broader missing part; concrete valid sibling and same-row port evidence cases are in the review."
+        },
+        {
+          "id": "qe-primary-detail-identity-and-conflict-safety",
+          "owner": "qe-primary",
+          "severity": "HIGH",
+          "classification": "structural",
+          "requirement": "Preserve a distinct literal operation span per repaired detail, and apply the final detail and gap validators when deciding whether a repair is safe. Verify free rows with repeated target nouns and a model gap overlapping a row boundary without containment.",
+          "scope": [
+            "integrations/skill-advisor-catalog/compact-recovery.mjs",
+            "integrations/skill-advisor-catalog/compact-dialogue.test.mjs"
+          ],
+          "evidence": "Two free rows with a repeated backend noun and the same recovered passage produce duplicate detail keys after shortening. A contiguous gap spanning two rows can evade the repair conflict test and then fail validateDetailGaps on the shortened detail. Trace and concrete inputs in the independent report."
+        },
+        {
+          "id": "qe-primary-fresh-visible-advisor-evaluation",
+          "owner": "qe-primary",
+          "severity": "HIGH",
+          "classification": "structural",
+          "requirement": "Evaluate new visible responses to D02/D03 and all six independent cases from the exact repaired frozen pair with the configured candidate model and original source-grounded rubrics. Preserve individual results and independent adjudication of AC-1 including 6/6 holdout, explicit remaining work and the next action. Record provider usage and preserve known D07/D10 results.",
+          "scope": [
+            "features/advisor-quality/06_implementation_plan.md"
+          ],
+          "evidence": "The provider budget metadata GET returned HTTP 401 before inference. The local trial artifact for a43374d3 has zero result rows, zero paid calls, and zero cost. The 23 historical comparisons, D02/D03 archived choices, and browser replay are evidence of deterministic transformations only. See the independent report and trial.live.json SHA-256 40cb7b87e52bc5b806496403dfb0800495463a0ac5590c08e956a35148e3726b."
+        }
+      ],
+      "verifications": [
+        {
+          "id": "qe-primary-detail-identity-and-conflict-safety",
+          "revision": "f53ef80f8ab0546e44102a54496d1c6f1c2357daacc602698ce539fef7239e1a",
+          "classification": "structural",
+          "evidence": "On the exact prepared bytes and approved source catalog, two backend clauses with distinct qualifications and two null selections yield one unambiguous common code detail with separate literal residuals, no duplicate keys. The original cross-row gap remains visible without an exception. Confirmed unchanged shared detailIdentity/detailConflicts and explicit interval rejection, and the original unsplit-packet choice is only accepted with the original row layout and references.",
+          "implementationVerified": true
+        }
+      ],
+      "newRisks": {
+        "assessment": "Two original code conditions are still unresolved. Recovered code is incorrectly recommended after an explicit cancellation or completed work. A plainly physical delivery with a destination instead of the words by hand is incorrectly covered by port-binding. No live inference from the frozen candidate. D05 has a conservative documented change to partial, because no archival visible passage substantiates its database qualification.",
+        "evidence": "Independent reviewer gpt-6.2-sol, candidate author gpt-6.2-astra. Recomputed 17 native digests and checked the frozen pair e2a6b886a90fb039dd03c090d33336681ba48b492a6bad89907a3ea46566b6c6. Independent report features/advisor-quality/evidence/qe-primary-code-critic-round3.md. Provider metadata had HTTP 401 before inference, no fresh outcome, paid call or native evaluate by this reviewer.",
+        "conditions": []
+      },
+      "authorAssessmentChecked": true,
+      "deltaVerification": {
+        "classification": "structural",
+        "evidence": "Recomputed all prepared and frozen bytes. Direct materialization verified the prior embedded-negation, assessment, full uptime-gap and known by-hand controls and three new requirement IDs. Two remaining high-severity conditions were independently reproduced with issued aliases through the real retrieval action retention and materializer; the original condition objects are preserved. The actual implementation delta is established, while the two conditions are not verified as fixed. Exact outputs and traces are in the independent report.",
+        "implementationVerified": true
+      }
+    }
+  ]
+}

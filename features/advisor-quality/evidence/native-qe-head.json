@@ -1,0 +1,11 @@
+{
+  "journalId": "484058d7-2da9-4a4f-bc91-3e3fce383555",
+  "projectRoot": "/var/lib/aicoding/advisor-quality-harness-20261128",
+  "featurePath": "/var/lib/aicoding/advisor-quality-harness-20261128/features/advisor-quality",
+  "ceiling": 3,
+  "schema": "native-qe-head-1",
+  "sequence": 6,
+  "eventDigest": "1948a3f5ecd88d691443429b89a1b4a7b0dfdc54939984a99c0b93d9ef15e802",
+  "activeCycle": "83f5afca-7675-4d49-a994-c37e71201125",
+  "hostProjectionDigest": "77db5e6ca97053294a2a4dda05cd0e988b89434e79823408a832ed349c93bba5"
+}
