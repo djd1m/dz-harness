@@ -1,0 +1,14 @@
+{
+  "status": "blocked-before-provider-inference",
+  "blockingEvidence": {
+    "provider": "OpenRouter",
+    "operation": "read key budget metadata",
+    "httpStatus": 401,
+    "paidCallsMade": 0,
+    "confirmedBy": "independent read-only metadata request",
+    "productionCredentialFileUnchanged": true
+  },
+  "cost": 0,
+  "rows": [],
+  "scope": "Attempt on the first frozen candidate; the repaired candidate has not called a provider. This is not semantic acceptance."
+}

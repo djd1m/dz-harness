@@ -5,7 +5,7 @@ import {directlyPhysical} from './action-coverage.mjs';
 import {answerPassages} from './answer-details.mjs';
 import {discoveryQuery} from './discovery-query.mjs';
 import {compactResponseSchema} from './compact-schema.mjs';
-import {implementationQuery} from './implementation-query.mjs';
+import {implementationQuery,implementationOperation} from './implementation-query.mjs';
 
 const maxRequirements=6;
 const passagesPerCandidate=7;
@@ -27,7 +27,7 @@ function scopeText(text) {
  return text.slice(0,160).trim();
 }
 
-export function compactRequirements(retrieval) {
+export function compactRequirements(retrieval,{issuedTogether=false}={}) {
  if (retrieval.actions?.length) {
   return retrieval.actions.map((action,index)=>({id:`r${index+1}`,text:scopeText(action.text),actionId:action.id,
    ...(directlyPhysical.test(action.text)?{manual:true}:{})}));
@@ -37,10 +37,25 @@ export function compactRequirements(retrieval) {
   [...prior.split(/\nПредыдущее уточнение \d+: /u),latest];
  const split=scope.flatMap(text=>text.split(separators)).map(scopeText).filter(text=>text.length>=3&&!advisorQuestion.test(text)&&!advisorFollowup.test(text));
  const clauses=[...new Set(split.length?split:[scopeText(latest??prior)])];
- return clauses.map((text,index)=>({id:`r${index+1}`,text,actionId:null,...(directlyPhysical.test(text)?{manual:true}:{})}));
+ // Give coordinated operations separate selector IDs whenever the packet
+ // fits. A passage selected for the port cannot then cover a courier task.
+ const expanded=issuedTogether?clauses:clauses.flatMap(text=>{
+  const operation=implementationOperation(retrieval.query,text);
+  const independent=operation?.remainder.filter(part=>part!==operation.qualifier)??[];
+  const coordinated=independent.every(part=>{
+   const start=text.indexOf(part);
+   return start===text.lastIndexOf(part) && /\s(?:and|и|а также)\s+$/iu.test(text.slice(0,start));
+  });
+  if(!independent.length || !coordinated)return [text];
+  const first=operation.qualifier ? text.slice(0,text.indexOf(operation.qualifier)+operation.qualifier.length) : operation.scope;
+  return [first,...independent];
+ });
+ const selected=expanded.length<=maxRequirements?expanded:clauses;
+ return selected.map((text,index)=>({id:`r${index+1}`,text,actionId:null,...(directlyPhysical.test(text)?{manual:true}:{})}));
+
 }
 
-function compactPassages(retrieval,sourceContext,requirements) {
+function compactPassages(retrieval,sourceContext,requirements,implementationNeeded) {
  const fallback=answerPassages(retrieval,sourceContext);
  const discovery = discoveryQuery(retrieval.query);
  return retrieval.candidates.map((candidate,index)=>{
@@ -54,7 +69,8 @@ function compactPassages(retrieval,sourceContext,requirements) {
   const discoverySlots = Math.min(3, passagesPerCandidate - requiredPassages.length);
   const discoveryPassages = discovery && candidate.origin === 'discovery-vocabulary'
    ? sourceContext.rankPassages(candidate.id,[discovery]).slice(0,discoverySlots) : [];
-  const priority=[...requiredPassages,...discoveryPassages,...ranked.map(list=>list[1]).filter(Boolean)];
+  const proof=implementationNeeded && sourceContext.implementationEvidence?.(candidate.id);
+  const priority=[...(proof?[proof.quote]:[]),...requiredPassages,...discoveryPassages,...ranked.map(list=>list[1]).filter(Boolean)];
   const snippets=[...new Set([...priority,...fallback[index].map(p=>p.text)])].slice(0,passagesPerCandidate);
   return snippets.map((text,position)=>({id:`c${index+1}p${position+1}`,text}));
  });
@@ -82,10 +98,16 @@ export function compactDialogueContract(presentation,sourceContext) {
   },
   input(retrieval) {
    const requirements=compactRequirements(retrieval);
-   const passages=compactPassages(retrieval,sourceContext,requirements);
-   return {task:retrieval.query,requirements:requirements.map(slot=>{
+   const targets=requirements.map(slot=>!slot.manual && !slot.actionId ? implementationOperation(retrieval.query,slot.text) : null);
+   const passages=compactPassages(retrieval,sourceContext,requirements,targets.some(Boolean));
+   const proofs=targets.some(Boolean) ? retrieval.candidates.flatMap((candidate,index)=>{
+    const witness=sourceContext.implementationEvidence?.(candidate.id);
+    const passage=witness && passages[index].find(p=>p.text===witness.quote);
+    return passage?[{id:passage.id,capability:witness.capability}]:[];
+   }) : [];
+   return {task:retrieval.query,requirements:requirements.map((slot,index)=>{
     const action=retrieval.actions?.find(action=>action.id===slot.actionId);
-    return {id:slot.id,text:slot.text,...(slot.manual?{manual:true}:{}),...(action?{cards:action.candidateIds
+    return {id:slot.id,text:slot.text,...(targets[index]?{implementation:{...targets[index],proofs}}:{}),...(slot.manual?{manual:true}:{}),...(action?{cards:action.candidateIds
      .map(id=>retrieval.candidates.findIndex(hit=>hit.id===id)).filter(index=>index>=0).map(index=>`c${index+1}`)}:{})};
    }),cards:retrieval.candidates.map(({record},index)=>({
     id:`c${index+1}`,title:record.title,package:record.package.name,scope:record.kind,
@@ -97,14 +119,19 @@ export function compactDialogueContract(presentation,sourceContext) {
    if (!choice || !Array.isArray(choice.m) || !['plan','execute','learn','analyze'].includes(choice.i)) {
     throw new ChoiceError('answer-shape','Invalid compact answer');
    }
-   const requirements=compactRequirements(retrieval);
    if (choice.ask!==undefined && choice.ask!==null) {
     if (choice.m.length || choice.x?.length || !['task-object','desired-result','constraints'].includes(choice.ask)) throw new ChoiceError('clarification','Invalid compact clarification');
     return base.materialize(retrieval,{decision:'clarify',intent:choice.i,scenarioIds:[],missingParts:[],clarification:choice.ask,
      ...(retrieval.actions?.length?{coverage:retrieval.actions.map(({id})=>({actionId:id,scenarioId:null}))}:{})});
    }
-   if (choice.m.length!==requirements.length) throw new ChoiceError('detail-requirement','Incomplete compact requirements');
    input ??= this.input(retrieval);
+   // Old packet IDs stay bound to the original, unsplit rows and their own
+   // issued passages. New responses must account for every separate ID.
+   const current=compactRequirements(retrieval);
+   const matches=rows=>rows.length===input.requirements.length && rows.every((r,i)=>
+    r.id===input.requirements[i].id && r.text===input.requirements[i].text);
+   const requirements=matches(current)?current:compactRequirements(retrieval,{issuedTogether:true});
+   if(!matches(requirements) || choice.m.length!==requirements.length)throw new ChoiceError('detail-requirement','Incomplete compact requirements');
    const extra=choice.x??[];
    if (!Array.isArray(extra) || extra.length>3 || extra.some(gap=>typeof gap!=='string'||gap!==gap.trim()||
      gap.length<3||gap.length>160||!retrieval.query.includes(gap))) {
