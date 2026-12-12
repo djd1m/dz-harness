@@ -1,0 +1,19 @@
+{
+  "name": "teaching-video-tools",
+  "interface": {
+    "displayName": "Teaching Video Tools"
+  },
+  "plugins": [
+    {
+      "name": "teaching-video-review",
+      "source": {
+        "source": "local",
+        "path": "./plugins/teaching-video-review"
+      },
+      "policy": {
+        "installation": "AVAILABLE"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

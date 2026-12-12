@@ -1,0 +1,4 @@
+interface:
+  display_name: "Teaching Video Review"
+  short_description: "Учебное видео в текст с проверкой экранных действий"
+  default_prompt: "Используй $review-teaching-video для последовательного разбора учебной записи с таймкодами и проверкой результатов."

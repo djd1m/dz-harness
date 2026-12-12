@@ -1,0 +1,14 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "teaching-video-review",
+  "version": "0.1.0",
+  "description": "Проверка учебного видео по доступным аудио- и видеосвидетельствам с явными границами покрытия.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Teaching Video Review",
+        "shortDescription": "Проверка учебного видео, транскрипта и покрытия доказательствами."
+      }
+    }
+  }
+}

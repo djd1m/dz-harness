@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "example_only": true,
+  "sources": [
+    {
+      "id": "source-1",
+      "path": "sources/example.mp4",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "duration_seconds": 60,
+      "metadata_sha256": "272414c45d41505d275a851868c51aa6bd5dea7385e2dd8e2a63bb6d9b590b01"
+    }
+  ],
+  "scope": [
+    {
+      "source_id": "source-1",
+      "start": 0,
+      "end": 60
+    }
+  ],
+  "evidence": [
+    {
+      "id": "evidence-1",
+      "source_id": "source-1",
+      "source_metadata_sha256": "272414c45d41505d275a851868c51aa6bd5dea7385e2dd8e2a63bb6d9b590b01",
+      "start": 0,
+      "end": 10,
+      "kind": "frame",
+      "status": "prepared",
+      "path": "evidence/example.png",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    }
+  ],
+  "coverage": [
+    {
+      "source_id": "source-1",
+      "start": 0,
+      "end": 60,
+      "status": "unreviewed",
+      "evidence_ids": [
+        "evidence-1"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "card-1",
+      "source_id": "source-1",
+      "start": 0,
+      "end": 60,
+      "claims": [
+        {
+          "text": "EXAMPLE ONLY: replace with a bounded statement after actual review.",
+          "basis": "inference",
+          "outcome": "unclear",
+          "evidence_ids": [
+            "evidence-1"
+          ]
+        }
+      ]
+    }
+  ],
+  "depth": {
+    "requested": "sequential",
+    "achieved": "overview",
+    "complete": false,
+    "unreviewed": [
+      "source-1:0-60"
+    ],
+    "blocking_gaps": [
+      "Example only; no media has been reviewed."
+    ]
+  },
+  "review": {
+    "reviewer": "example-primary"
+  },
+  "qa": {
+    "reviewer": null,
+    "status": "PENDING",
+    "reviewed_card_ids": [],
+    "full_accuracy_verified": false,
+    "payload_sha256": "c9b48aa371926b89f32b618657e4118e58c9e624d1d7d3d1fd283c4748139f5e"
+  }
+}

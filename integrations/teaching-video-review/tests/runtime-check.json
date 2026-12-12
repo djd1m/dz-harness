@@ -1,0 +1,133 @@
+{
+  "portability": {
+    "all_relative_markdown_links_inside_package_and_present": true,
+    "links_checked": 8,
+    "hardcoded_repository_paths_found": false,
+    "symlinks_found": false
+  },
+  "codex": {
+    "version": "codex-cli 0.177.3",
+    "marketplace_add": "Added marketplace `teaching-video-tools` from <checkout>.\nInstalled marketplace root: <checkout>\n",
+    "install_result": {
+      "pluginId": "teaching-video-review@teaching-video-tools",
+      "name": "teaching-video-review",
+      "marketplaceName": "teaching-video-tools",
+      "version": "0.1.0",
+      "installedPath": "<temporary-test-root>/codex/plugins/cache/teaching-video-tools/teaching-video-review/0.1.0",
+      "authPolicy": "ON_INSTALL"
+    },
+    "list_result": {
+      "installed": [
+        {
+          "pluginId": "teaching-video-review@teaching-video-tools",
+          "name": "teaching-video-review",
+          "marketplaceName": "teaching-video-tools",
+          "version": "0.1.0",
+          "installed": true,
+          "enabled": true,
+          "source": {
+            "source": "local",
+            "path": "<checkout>/plugins/teaching-video-review"
+          },
+          "marketplaceSource": {
+            "sourceType": "local",
+            "source": "<checkout>"
+          },
+          "installPolicy": "AVAILABLE",
+          "authPolicy": "ON_INSTALL"
+        }
+      ],
+      "available": []
+    },
+    "cached_files_exact": 12,
+    "cached_package_matches": [
+      "plugins/cache/teaching-video-tools/teaching-video-review/0.1.0"
+    ],
+    "isolated_home_and_codex_home": true,
+    "user_profile_modified": false,
+    "api_key_removed_from_subprocess_environment": true,
+    "live_llm_invoked": false,
+    "temporary_installation_removed_after_test": true,
+    "commands": [
+      "codex plugin marketplace add <checkout>",
+      "codex plugin add teaching-video-review@teaching-video-tools --json",
+      "codex plugin list --marketplace teaching-video-tools --json"
+    ]
+  },
+  "files_sha256": {
+    "plugin.json": "cb2a442f1ebb333e41a80b1290f73f3b6ecfbf83d6b16dfb073e5e12808ef458",
+    "LICENSE": "0bfc29d09e94306a62ba37ca6f1eb379e3ebea1ff38fde48cb68c0daddec45c5",
+    "README.md": "0354a39a8b865f6ae95e937b8502f0d6d680fdbee768201069b8c3cd4e519beb",
+    "skills/review-teaching-video/SKILL.md": "73762a81a1534c6c6281ca31c65e3861aad98cb2aaa96e46e772964ee0168e5f",
+    "skills/review-teaching-video/assets/review.json": "44cfda41fa7bcecb98c2fea7dd34b1beea57e6519fae262499c4604211f3674a",
+    "skills/review-teaching-video/assets/plan.md": "5a09ad93f61ef02243707313e83866824665b09215e9f676974c13b99e922e10",
+    "skills/review-teaching-video/scripts/prepare_frames.py": "58b3017f7e510cbe4f63ee305422c72a16d2320f3d15296784b1f9717bfeeba2",
+    "skills/review-teaching-video/scripts/validate_review.py": "2eecaf51e13964c1429ecb0215e11b0abababa7c37c9c24bc7c5825f96768b8b",
+    "skills/review-teaching-video/agents/openai.yaml": "c3996bc05842e69c318f89dcc9c2eb3850929ff25e0a02e9b5804c66993c395e",
+    "skills/review-teaching-video/references/tools.md": "a1f91467c1990c523a1098eb0050a555bc0adae03143a6ad4021586ce01eabb4",
+    "skills/review-teaching-video/references/report-format.md": "05e8328e9c5e2ad569c7008f8d1e4e2ac58df7ca70b6ed56a3692655e736978a",
+    "skills/review-teaching-video/references/team.md": "ca143cbbcf6c805cafd630cf9bd98e2a797a55488713eddd3ad0895bda9dd149"
+  },
+  "checked_at": "2026-12-12T19:16:58.188784+00:00",
+  "hermes": {
+    "status": "runtime_acceptance_pass",
+    "source_commit": "4b8866474cc77db7ae114af514ef0f7bf4fac236",
+    "python": "Python 3.14.10",
+    "doctor_output": "Plugin Doctor: \n<checkout>/plugins/teaching-video-review\n  manifest: teaching-video-review 0.1.0 (standalone)\n  OK: runtime discovery, manifest parsing, import, and registration passed\n  registrations: 0 tool(s), 0 hook(s)\n",
+    "registration": {
+      "name": "teaching-video-review",
+      "version": "0.1.0",
+      "portable": true,
+      "registered_skills": [
+        {
+          "name": "teaching-video-review:review-teaching-video",
+          "portable": true,
+          "skill_sha256": "73762a81a1534c6c6281ca31c65e3861aad98cb2aaa96e46e772964ee0168e5f"
+        }
+      ]
+    },
+    "isolated_hermes_home": true,
+    "audit_hook_blocks_network_children_and_personal_profiles": true,
+    "user_profile_modified": false,
+    "live_llm_invoked": false,
+    "temporary_profile_removed_after_test": true,
+    "scope": "Real doctor and runtime registration; installation command and LLM not executed."
+  },
+  "hermes_local_git_install": [
+    {
+      "command": [
+        "plugins",
+        "install"
+      ],
+      "returncode": 0,
+      "output": "Warning: custom (unreviewed) source — not from the Hermes catalog.\nWarning: Using insecure/local URL scheme. Consider using https:// or git@ for \nproduction installs.\nCloning file://<checkout> (subdir: \nplugins/teaching-video-review)...\n\n╭──────────────────────────────── ✓ Installed ─────────────────────────────────╮\n│ Plugin installed:                                                            │\n│ file://<checkout>#plugins/teaching-video-revie │\n│ w                                                                            │\n│ Location: <isolated-home>/hermes/plugins/teaching-video-review              │\n╰──────────────────────────────────────────────────────────────────────────────╯\n\nPlugin installed but not enabled. Run `hermes plugins enable \nteaching-video-review` to activate.\n\nPreparing the isolated Hermes runtime…\n  → Installing Python dependencies…\n  ✓ Installing Python dependencies\n"
+    },
+    {
+      "command": [
+        "plugins",
+        "enable"
+      ],
+      "returncode": 0,
+      "output": "✓ Plugin teaching-video-review enabled.\n  → Installing Python dependencies…\n  ✓ Installing Python dependencies\n"
+    }
+  ],
+  "hermes_local_git_test_notes": {
+    "initial_attempt": "Incomplete test runtime lacked plugins module; supplied module from same upstream commit and retried.",
+    "install_exit_code": 0,
+    "enable_exit_code": 0,
+    "temporary_directory_cleanup": "Cleanup raised directory-not-empty after successful installation and enable; no personal profile was used.",
+    "live_llm_invoked": false
+  },
+  "synthetic_media": {
+    "seconds": 6,
+    "decoded_frames": 60,
+    "prepared_assets": 7,
+    "content": "Original generated three-state example, no course media",
+    "dependencies": {
+      "av": "19.0.2",
+      "numpy": "2.5.5",
+      "Pillow": "13.0.0"
+    }
+  },
+  "validator_tests_passed": 16
+}
