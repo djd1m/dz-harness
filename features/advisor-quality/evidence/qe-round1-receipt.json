@@ -1,0 +1,72 @@
+{
+  "schema": "fa-review-convergence-1",
+  "phase": "qe",
+  "nonce": "8ab2eb47-dc3f-4658-b05c-163d3bd2f81f",
+  "revision": "4d6483b8b14a29a7fe3540af98782743a9a24c6b4caf839cf943e0c4576463bf",
+  "author": null,
+  "reviews": [
+    {
+      "reviewer": "qe-primary",
+      "family": "codex",
+      "independent": true,
+      "verdict": "no-go",
+      "conditions": [
+        {
+          "id": "qe-primary-implementation-operation-scope",
+          "owner": "qe-primary",
+          "severity": "HIGH",
+          "classification": "structural",
+          "requirement": "Apply implementation evidence only when server code is itself the active operation. Preserve active earlier work after an additive clarification and distinguish API as an input or integration boundary. Independently verify positive and negative controls.",
+          "scope": [
+            "integrations/skill-advisor-catalog/implementation-query.mjs",
+            "integrations/skill-advisor-catalog/compact-dialogue.mjs"
+          ],
+          "evidence": "implementationScope returns API for building a dashboard using a payment provider's API and indiscriminately suppresses an active backend after an additive follow-up that says configure alerting. Parent reproduced both directly; findings traced through input proof injection."
+        },
+        {
+          "id": "qe-primary-independent-coverage-preservation",
+          "owner": "qe-primary",
+          "severity": "HIGH",
+          "classification": "structural",
+          "requirement": "Confine repair to its owned implementation operation. Preserve independently supported sibling rows, distinct valid evidence in a compound row, and exact external gaps unless a conservative mixed remainder is necessary. Verify known D02/D08 and at least one independently supported conjunction.",
+          "scope": [
+            "integrations/skill-advisor-catalog/compact-recovery.mjs",
+            "integrations/skill-advisor-catalog/compact-dialogue.test.mjs"
+          ],
+          "evidence": "At compact-recovery.mjs:45–58 the row loses other valid aliases and a comma or conjunction in unrelated rows unconditionally causes null after clearing the sole x. Archived minimal.live.json D02/D08 replay results report a broader missing part; concrete valid sibling and same-row port evidence cases are in the review."
+        },
+        {
+          "id": "qe-primary-detail-identity-and-conflict-safety",
+          "owner": "qe-primary",
+          "severity": "HIGH",
+          "classification": "structural",
+          "requirement": "Preserve a distinct literal operation span per repaired detail, and apply the final detail and gap validators when deciding whether a repair is safe. Verify free rows with repeated target nouns and a model gap overlapping a row boundary without containment.",
+          "scope": [
+            "integrations/skill-advisor-catalog/compact-recovery.mjs",
+            "integrations/skill-advisor-catalog/compact-dialogue.test.mjs"
+          ],
+          "evidence": "Two free rows with a repeated backend noun and the same recovered passage produce duplicate detail keys after shortening. A contiguous gap spanning two rows can evade the repair conflict test and then fail validateDetailGaps on the shortened detail. Trace and concrete inputs in the independent report."
+        },
+        {
+          "id": "qe-primary-fresh-visible-advisor-evaluation",
+          "owner": "qe-primary",
+          "severity": "HIGH",
+          "classification": "structural",
+          "requirement": "Evaluate new visible responses to D02/D03 and all six independent cases from the exact repaired frozen pair with the configured candidate model and original source-grounded rubrics. Preserve individual results and independent adjudication of AC-1 including 6/6 holdout, explicit remaining work and the next action. Record provider usage and preserve known D07/D10 results.",
+          "scope": [
+            "features/advisor-quality/06_implementation_plan.md"
+          ],
+          "evidence": "The provider budget metadata GET returned HTTP 401 before inference. The local trial artifact for a43374d3 has zero result rows, zero paid calls, and zero cost. The 23 historical comparisons, D02/D03 archived choices, and browser replay are evidence of deterministic transformations only. See the independent report and trial.live.json SHA-256 40cb7b87e52bc5b806496403dfb0800495463a0ac5590c08e956a35148e3726b."
+        }
+      ],
+      "verifications": [],
+      "newRisks": {
+        "assessment": "Three structural runtime regressions and freshly generated visible outputs still pending.",
+        "evidence": "Actual reviewer gpt-6.2-sol, implementation author gpt-6.2-astra. Read the code and test diff independently, recomputed every prepared manifest hash and compared the frozen bytes for a43374d3f46be76583acd9ec3021ff1d6890d8bc46d82eb86037406ef11cc834; report features/advisor-quality/evidence/qe-primary-code-critic.md. Parent test outcomes and archival evidence were inspected. This review ran no application test suite, paid call or release action.",
+        "conditions": []
+      },
+      "authorAssessmentChecked": true,
+      "deltaVerification": null
+    }
+  ]
+}

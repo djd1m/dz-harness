@@ -1,0 +1,259 @@
+{
+  "method": "Local approved catalog and real compact contract with synthetic selector choices from the public review. No provider calls.",
+  "rows": [
+    {
+      "query": "I do not want to build a backend.",
+      "issued": [
+        {
+          "id": "r1",
+          "text": "I do not want to build a backend."
+        }
+      ],
+      "choice": {
+        "i": "execute",
+        "m": [
+          [
+            "r1",
+            null
+          ]
+        ],
+        "x": [
+          "I do not want to build a backend."
+        ]
+      },
+      "decision": "no-match",
+      "details": [],
+      "missingParts": [
+        "I do not want to build a backend."
+      ]
+    },
+    {
+      "query": "I want to assess whether we should build a backend.",
+      "issued": [
+        {
+          "id": "r1",
+          "text": "I want to assess whether we should build a backend."
+        }
+      ],
+      "choice": {
+        "i": "analyze",
+        "m": [
+          [
+            "r1",
+            null
+          ]
+        ],
+        "x": [
+          "I want to assess whether we should build a backend."
+        ]
+      },
+      "decision": "no-match",
+      "details": [],
+      "missingParts": [
+        "I want to assess whether we should build a backend."
+      ]
+    },
+    {
+      "query": "We need to build a backend.\nПоследнее уточнение (при противоречии считать актуальным): I don't want to build a backend anymore.",
+      "issued": [
+        {
+          "id": "r1",
+          "text": "We need to build a backend."
+        },
+        {
+          "id": "r2",
+          "text": "I don't want to build a backend anymore."
+        }
+      ],
+      "choice": {
+        "i": "execute",
+        "m": [
+          [
+            "r1",
+            null
+          ],
+          [
+            "r2",
+            null
+          ]
+        ],
+        "x": [
+          "I don't want to build a backend anymore."
+        ]
+      },
+      "decision": "no-match",
+      "details": [],
+      "missingParts": [
+        "I don't want to build a backend anymore.",
+        "We need to build a backend."
+      ]
+    },
+    {
+      "query": "Build a backend for billing that guarantees zero downtime.",
+      "issued": [
+        {
+          "id": "r1",
+          "text": "Build a backend for billing that guarantees zero downtime.",
+          "implementation": {
+            "target": "backend",
+            "scope": "Build a backend",
+            "qualifier": "for billing that guarantees zero downtime.",
+            "remainder": [
+              "for billing that guarantees zero downtime."
+            ],
+            "proofs": [
+              {
+                "id": "c1p1",
+                "capability": "feature-implementation"
+              }
+            ]
+          }
+        }
+      ],
+      "choice": {
+        "i": "execute",
+        "m": [
+          [
+            "r1",
+            null
+          ]
+        ],
+        "x": [
+          "Build a backend for billing that guarantees zero downtime."
+        ]
+      },
+      "decision": "no-match",
+      "details": [],
+      "missingParts": [
+        "Build a backend for billing that guarantees zero downtime."
+      ]
+    },
+    {
+      "query": "Build a backend and bind its HTTP socket to a port and physically courier the notices by hand.",
+      "issued": [
+        {
+          "id": "r1",
+          "text": "Build a backend",
+          "implementation": {
+            "target": "backend",
+            "scope": "Build a backend",
+            "remainder": [],
+            "proofs": [
+              {
+                "id": "c1p1",
+                "capability": "feature-implementation"
+              }
+            ]
+          }
+        },
+        {
+          "id": "r2",
+          "text": "bind its HTTP socket to a port"
+        },
+        {
+          "id": "r3",
+          "text": "physically courier the notices by hand.",
+          "manual": true
+        }
+      ],
+      "choice": {
+        "i": "execute",
+        "m": [
+          [
+            "r1",
+            null
+          ],
+          [
+            "r2",
+            "c2p2"
+          ],
+          [
+            "r3",
+            "c2p2"
+          ]
+        ],
+        "x": []
+      },
+      "decision": "partial",
+      "details": [
+        {
+          "action": "Build a backend",
+          "quote": "├── 07_code_changes/                   ← Always (actual code in repo)"
+        },
+        {
+          "action": "bind its HTTP socket to a port",
+          "quote": "a declared dependency (Tornado/Thin/Jetty) in user space and let the app bind its own port; no"
+        }
+      ],
+      "missingParts": [
+        "physically courier the notices by hand."
+      ]
+    },
+    {
+      "query": "We want to build a backend for returns. We want to build a backend for stock updates.",
+      "issued": [
+        {
+          "id": "r1",
+          "text": "We want to build a backend for returns.",
+          "implementation": {
+            "target": "backend",
+            "scope": "We want to build a backend",
+            "qualifier": "for returns.",
+            "remainder": [
+              "for returns."
+            ],
+            "proofs": [
+              {
+                "id": "c1p1",
+                "capability": "feature-implementation"
+              }
+            ]
+          }
+        },
+        {
+          "id": "r2",
+          "text": "We want to build a backend for stock updates.",
+          "implementation": {
+            "target": "backend",
+            "scope": "We want to build a backend",
+            "qualifier": "for stock updates.",
+            "remainder": [
+              "for stock updates."
+            ],
+            "proofs": [
+              {
+                "id": "c1p1",
+                "capability": "feature-implementation"
+              }
+            ]
+          }
+        }
+      ],
+      "choice": {
+        "i": "execute",
+        "m": [
+          [
+            "r1",
+            null
+          ],
+          [
+            "r2",
+            null
+          ]
+        ],
+        "x": []
+      },
+      "decision": "partial",
+      "details": [
+        {
+          "action": "We want to build a backend",
+          "quote": "├── 07_code_changes/                   ← Always (actual code in repo)"
+        }
+      ],
+      "missingParts": [
+        "for returns.",
+        "for stock updates."
+      ]
+    }
+  ]
+}

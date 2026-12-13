@@ -1,0 +1,16 @@
+[
+  {
+    "scenario": "skills-feature-adr-overview-35190d6c",
+    "capability": "feature-implementation",
+    "source": "packages/skills-feature-adr/README.md",
+    "sha256": "7f1345504f2b6fed333b492750a389c9fa6d0e377a9906bfbff7697ed6daf00f",
+    "quote": "| `07_code_changes/` | **The implementation** | Code in the repo + a `change_manifest.md` |"
+  },
+  {
+    "scenario": "skills-feature-adr-feature-adr-aba74aac",
+    "capability": "feature-implementation",
+    "source": "packages/skills-feature-adr/templates/.claude/skills/feature-adr/SKILL.md",
+    "sha256": "6eb5ab29e0d30115cd2377dc1e800034557228d78f687c4db7c10e7a2c3ce613",
+    "quote": "├── 07_code_changes/                   ← Always (actual code in repo)"
+  }
+]

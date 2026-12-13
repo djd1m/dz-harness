@@ -52,3 +52,10 @@ test('instruction-like captured source stays data and malicious completion canno
  await assert.rejects(()=>selectScenarios(retrieval,{model:'fixture-model',apiKey:'fixture-key',contract,fetchImpl:mock({content:JSON.stringify({...choice,decision:'recommend',scenarioIds:['unknown'],missingParts:[]})})}),e=>e.code==='invalid-choice');
  await assert.rejects(()=>selectScenarios(retrieval,{model:'fixture-model',apiKey:'fixture-key',contract,fetchImpl:mock({tool_calls:[{id:'bad',type:'function',function:{name:'leak',arguments:'{}'}}]})}),e=>e.code==='invalid-json');
 });
+
+test('operation evidence rejects a scenario whose present source no longer matches its approved witness',t=>{
+ const {root,file,record}=fixture(t);
+ const changed=record('skills-feature-adr-feature-adr-aba74aac','fixture',[
+  file('packages/fixture/SKILL.md','A changed source that only offers a plan for implementing a service.')]);
+ assert.throws(()=>buildSourceContext({records:[changed]},{root}),/Stale implementation evidence/);
+});

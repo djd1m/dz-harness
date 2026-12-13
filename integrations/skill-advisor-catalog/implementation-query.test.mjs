@@ -90,3 +90,44 @@ test('a newer implementation request can supersede earlier frontend-only or nega
   assert.match(implementationQuery(query),/development pipeline/u);
  }
 });
+
+test('server implementation evidence follows active operation through amendments',async()=>{
+ const {implementationScope}=await import('./implementation-query.mjs');
+ const start='Build a web application for a rental company.';
+ const ask='We need the backend too, not only the frontend.';
+ const query=start+marker+ask;
+ assert.equal(implementationScope(query,ask),'backend');
+ const ru='а если мне нужен бэкенд, а не только фронтенд?';
+ assert.equal(implementationScope('Хочу сделать сайт.'+marker+ru,ru),'бэкенд');
+ const direct='Нужно разработать backend API для приложения с базой данных.';
+ assert.equal(implementationScope(direct+' Какой пакет поможет пройти от требований до реализации и тестов?',direct),'backend');
+ assert.equal(implementationScope('Нужно разработать серверную логику для приложения.','Нужно разработать серверную логику для приложения.'),'серверную логику');
+ for(const change of ['Только интерфейс.','Отменяем это.','Skip that for now.','Only a plan for now.']) {
+  const revised=start+'\nПредыдущее уточнение 1: '+ask+marker+change;
+  assert.equal(implementationScope(revised,ask),null,change);
+ }
+ for(const request of ['Create tests for an existing backend API.','Configure a port for the API.','Review the server-side service.','Корзины доставляют работники магазина.']) {
+  assert.equal(implementationScope(request,request),null,request);
+ }
+});
+
+test('the action owns its object across distinct complements and later additive turns',async()=>{
+ const {implementationScope}=await import('./implementation-query.mjs');
+ for(const query of [
+  "Build an operations dashboard using a payment provider's API.",
+  'Develop an importer for the partner API.',
+  'Создай панель на основе API поставщика.',
+  'Plan to build a backend for bookings.',
+  'Build backend tests for billing.',
+  'Build an API client for bookings.',
+ ])assert.equal(implementationScope(query,query),null,query);
+ const initial='We need to build a backend.';
+ assert.equal(implementationScope(initial+'\nПредыдущее уточнение 1: Also set up alerting.'+marker+'Skip that for now.',initial),'backend');
+ assert.equal(implementationScope(initial+marker+'Instead, review the service.',initial),null);
+ for(const [task,addition] of [
+  ['We need to build a backend.','Also configure alerting.'],
+  ['Создай API бронирования.','Также проверь готовность сервиса.'],
+  ['Build a backend for returns.','Skip the inventory import.'],
+  ['Build a backend for returns.','Cancel the dashboard using the backend.'],
+ ])assert.ok(implementationScope(task+marker+addition,task),addition);
+});

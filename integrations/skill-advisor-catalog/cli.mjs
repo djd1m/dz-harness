@@ -8,11 +8,11 @@ import {verifyCatalogCoverage} from './catalog-inventory.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const directory = resolve(root, 'docs/proposals/skill-advisor-scenarios');
-const read = path => JSON.parse(readFileSync(resolve(directory, path), 'utf8'));
-export function currentCatalog() {
+export function currentCatalog(catalogRoot=root) {
+  const read = path => JSON.parse(readFileSync(resolve(catalogRoot, 'docs/proposals/skill-advisor-scenarios', path), 'utf8'));
   const records = read('full-catalog/records.json').records;
   const receipts = read('full-catalog/reviews.json').reviews;
-  const catalog = compileCatalog(records, receipts, root);
+  const catalog = compileCatalog(records, receipts, catalogRoot);
   if(catalog.excluded.length)throw Error('Unapproved or stale catalog: '+catalog.excluded.map(r=>r.id+': '+r.reason).join('; '));
   const inventory=read('full-catalog/inventory.json');
   return {...catalog,coverage:verifyCatalogCoverage(inventory,catalog.records),inventoryDigest:inventory.digest};

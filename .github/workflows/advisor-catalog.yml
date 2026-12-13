@@ -24,8 +24,25 @@ jobs:
   source-and-contracts:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: .advisor-release
     steps:
       - uses: actions/checkout@v4
+      - name: Check out the approved source catalog and regression fixtures
+        uses: actions/checkout@v4
+        with:
+          ref: 0faaa4bd3b7da4f486de6ad3a4f7bb7c7d1090e0
+          path: .advisor-release
+      - name: Stage current candidate integrations in the isolated source generation
+        working-directory: .
+        shell: bash
+        run: |
+          rsync -a --delete integrations/ .advisor-release/integrations/
+          if [[ -f docs/proposals/skill-advisor-scenarios/full-catalog/records.json ]]; then
+            rsync -a --delete docs/proposals/skill-advisor-scenarios/ .advisor-release/docs/proposals/skill-advisor-scenarios/
+            rsync -a --delete packages/ .advisor-release/packages/
+          fi
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
@@ -35,12 +52,12 @@ jobs:
           npm install --prefix "$RUNNER_TEMP/advisor-deps" --no-save --ignore-scripts yaml@2.9.1 zod@4.6.5
           ln -s "$RUNNER_TEMP/advisor-deps/node_modules" node_modules
           mkdir -p node_modules/@dzhechkov
-          ln -s "$GITHUB_WORKSPACE/packages/core" node_modules/@dzhechkov/core
+          ln -s "$GITHUB_WORKSPACE/.advisor-release/packages/core" node_modules/@dzhechkov/core
       - name: Install hybrid retrieval dependencies
         run: npm ci --prefix integrations/hybrid-retrieval
       - name: Offline contract and retrieval tests
         run: |
           node --test integrations/skill-advisor-catalog/*.test.mjs
           npm test --prefix integrations/hybrid-retrieval
-      - name: Reject source drift and incomplete approvals
+      - name: Reject source drift and incomplete approvals for the selected generation
         run: node integrations/skill-advisor-catalog/refresh-catalog.mjs --check
