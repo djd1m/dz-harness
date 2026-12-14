@@ -1,0 +1,10 @@
+{
+  "name": "aicoding-local",
+  "interface": {"displayName": "Редакция aicoding.space"},
+  "plugins": [{
+    "name": "aicoding-editor",
+    "source": {"source": "local", "path": "./plugins/aicoding-editor"},
+    "policy": {"installation": "AVAILABLE", "authentication": "ON_INSTALL"},
+    "category": "Productivity"
+  }]
+}

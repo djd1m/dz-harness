@@ -1,0 +1,15 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "aicoding-editor",
+  "version": "0.1.0",
+  "description": "Русские заметки для aicoding.space, проверка первоисточников, задание Гермесу и приёмка мемов.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Редакция aicoding.space",
+        "shortDescription": "От исходника до проверенной заметки с мемами",
+        "defaultPrompt": ["Подготовь заметку из вложения и задание на мемы для Гермеса.", "Проверь комплект мемов Гермеса и покажи локальный результат."]
+      }
+    }
+  }
+}
